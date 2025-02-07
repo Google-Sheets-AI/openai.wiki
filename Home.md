@@ -1,20 +1,2 @@
-function callOpenAI(prompt) {
-  var apiKey = "your-api-key";
-  var url = "https://api.openai.com/v1/completions";
+**🔥 Comparison Table: Which One Should You Use?** -------------------------------------------------- | Feature | **GPT for Sheets** | **OpenAI API** | **Make.com + OpenAI API** | | --- | --- | --- | --- | | **Ease of Use** | ✅ Easiest | ❌ Requires setup | ✅ No-code automation | | **Customization** | ❌ Limited | ✅ Full control | ✅ Fully automated | | **Image Generation** | ❌ No | ✅ Yes | ✅ Yes | | **Cost** | 💲 Higher | 💲 Cheapest | 💲 Medium | | **Scalability** | ❌ Limited | ✅ Unlimited | ✅ Unlimited | 🚀 **Ready to scale AI automation? Choose your tool and start generating AI-powered content inside Google Sheets today!**”
 
-  var options = {
-    method: "post",
-    contentType: "application/json",
-    headers: {"Authorization": "Bearer " + apiKey},
-    payload: JSON.stringify({
-      model: "gpt-4",
-      prompt: prompt,
-      max_tokens: 100
-    })
-  };
-
-  var response = UrlFetchApp.fetch(url, options);
-  var json = response.getContentText();
-  var result = JSON.parse(json);
-  return result.choices[0].text.trim();
-}
